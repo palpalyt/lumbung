@@ -5,10 +5,9 @@ import { Unit } from '@prisma/client';
 import { Transform } from 'class-transformer';
 import { IsBoolean, IsEnum, IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Matches, Max, MaxLength, Min, MinLength } from 'class-validator';
 import { MAX_LINE_QUANTITY, MAX_PRICE } from '../common/money';
-import { PaginationQueryDto } from '../common/pagination';
+import { PaginationQueryDto, toBoolean } from '../common/pagination';
 
 // Query strings are text, and Boolean('false') is true, so we compare explicitly.
-const toBoolean = ({ value }: { value: unknown }) => value === true || value === 'true';
 
 export class CreateProductDto {
   @ApiProperty({ example: 'Beras Pandan Wangi 5kg' })

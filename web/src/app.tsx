@@ -17,12 +17,16 @@ import { LandingPage } from './pages/landing-page';
 import { ProductDetailPage } from './pages/products/product-detail-page';
 import { ProductFormPage } from './pages/products/product-form-page';
 import { ProductsPage } from './pages/products/products-page';
+import { PurchaseOrderDetailPage } from './pages/purchase-orders/purchase-order-detail-page';
+import { PurchaseOrderFormPage } from './pages/purchase-orders/purchase-order-form-page';
+import { PurchaseOrdersPage } from './pages/purchase-orders/purchase-orders-page';
 import { NewSalePage } from './pages/sales/new-sale-page';
 import { SaleDetailPage } from './pages/sales/sale-detail-page';
 import { SalesPage } from './pages/sales/sales-page';
 import { SettingsPage } from './pages/settings-page';
 import { AdjustStockPage } from './pages/stock/adjust-stock-page';
 import { StockPage } from './pages/stock/stock-page';
+import { SuppliersPage } from './pages/suppliers-page';
 import { TeamPage } from './pages/team-page';
 
 const queryClient = new QueryClient({
@@ -68,6 +72,11 @@ const router = createBrowserRouter([
               { path: '/sales/:id', element: <SaleDetailPage /> },
               { path: '/stock', element: <StockPage /> },
               { path: '/stock/adjust', element: <OwnerOnly><AdjustStockPage /></OwnerOnly> },
+              { path: '/purchase-orders', element: <PurchaseOrdersPage /> },
+              { path: '/purchase-orders/new', element: <OwnerOnly><PurchaseOrderFormPage /></OwnerOnly> },
+              { path: '/purchase-orders/:id', element: <PurchaseOrderDetailPage /> },
+              { path: '/purchase-orders/:id/edit', element: <OwnerOnly><PurchaseOrderFormPage /></OwnerOnly> },
+              { path: '/suppliers', element: <OwnerOnly><SuppliersPage /></OwnerOnly> },
               { path: '/categories', element: <OwnerOnly><CategoriesPage /></OwnerOnly> },
               { path: '/team', element: <OwnerOnly><TeamPage /></OwnerOnly> },
               { path: '/settings', element: <SettingsPage /> },

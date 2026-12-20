@@ -4,6 +4,9 @@ import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsInt, IsOptional, Max, Min } from 'class-validator';
 
+/** Query strings are text, so "?archived=true" must be turned into a real boolean. */
+export const toBoolean = ({ value }: { value: unknown }) => value === true || value === 'true';
+
 export class PaginationQueryDto {
   @ApiPropertyOptional({ default: 1 })
   @IsOptional()

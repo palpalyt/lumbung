@@ -49,3 +49,12 @@ Short notes on the choices behind Lumbung, newest at the bottom of each section.
 - **Every stock change writes a `StockMovement` with `stockAfter`.** The product page shows this ledger with the running balance; a product's opening stock is its first `ADJUSTMENT` movement, so the ledger always adds up to the current stock.
 - **Low-stock alerts run after the commit** and mark `lowStockAlertedAt` before emailing, so the owner gets at most one email per product per Jakarta day. The email itself is not awaited, so a slow SMTP server never slows down the cashier.
 - **Document numbers** (`INV-YYYYMMDD-XXXX`) count per business per Jakarta day, computed inside the same transaction as the sale.
+
+## Suppliers and purchase orders
+
+- **The status machine is a lookup table** (`po-status.ts`), so the allowed moves are readable at a glance and unit-tested on their own. Every change goes through one endpoint, `PATCH /purchase-orders/:id/status`.
+- **Staff may only set `RECEIVED`.** Ordering and cancelling are owner decisions; confirming that goods arrived is what staff at the back door actually do.
+- **Receiving sets each product's cost price to the latest unit cost.** It is the rule a shop owner understands ("what does a new one cost me?"). Old sales keep their own `unitCost` snapshot, so past profit does not change.
+- **The PO unit cost comes from the owner**, unlike sale prices. It is the supplier's quote, which the server can't look up; the total is still computed on the server and capped by the money guard.
+- **Only drafts can be edited** (`PUT` replaces the items). Once ordered, the PO is a promise to the supplier and only its status changes.
+- **Attachments are served by a guarded route** that looks the file up through its purchase order's `businessId`, so another shop gets a 404. The web app fetches the file with the token and opens it as a blob URL, because a plain link can't send the `Authorization` header.

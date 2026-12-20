@@ -104,7 +104,7 @@ export function CategoriesPage() {
   return (
     <>
       <PageHeader title="Categories" description="Group products the way your shelves are arranged. The first 3 letters start each new SKU." />
-      <div className="grid gap-8 lg:grid-cols-[1.6fr_1fr]">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.6fr_1fr]">
         <div>
           {categories.isPending ? (
             <SkeletonRows rows={4} />

@@ -132,3 +132,62 @@ export interface StockMovement {
   sale: { id: string; number: string } | null;
   purchaseOrder: { id: string; number: string } | null;
 }
+
+export interface Supplier {
+  id: string;
+  name: string;
+  contactName: string | null;
+  email: string | null;
+  phone: string | null;
+  address: string | null;
+  archivedAt: string | null;
+  purchaseOrderCount?: number;
+}
+
+type UserRef = { id: string; name: string };
+
+export interface PurchaseOrderListItem {
+  id: string;
+  number: string;
+  status: PurchaseOrderStatus;
+  expectedDate: string | null;
+  totalCost?: number;
+  createdAt: string;
+  supplier: { id: string; name: string };
+  itemCount: number;
+  attachmentCount: number;
+}
+
+export interface PurchaseOrderItem {
+  id: string;
+  quantity: number;
+  unitCost?: number;
+  product: { id: string; name: string; sku: string; unit: Unit; stock: number };
+}
+
+export interface Attachment {
+  id: string;
+  originalName: string;
+  mimeType: string;
+  size: number;
+  createdAt: string;
+  uploadedBy: UserRef;
+}
+
+export interface PurchaseOrderDetail {
+  id: string;
+  number: string;
+  status: PurchaseOrderStatus;
+  expectedDate: string | null;
+  note: string | null;
+  totalCost?: number;
+  createdAt: string;
+  orderedAt: string | null;
+  receivedAt: string | null;
+  cancelledAt: string | null;
+  supplier: { id: string; name: string; email: string | null; phone: string | null; contactName: string | null };
+  items: PurchaseOrderItem[];
+  attachments: Attachment[];
+  createdBy: UserRef;
+  receivedBy: UserRef | null;
+}
