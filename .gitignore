@@ -1,0 +1,30 @@
+# dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# SQLite databases
+*.db
+*.db-journal
+
+# env files (only the examples are committed)
+.env
+.env.*
+!.env.example
+
+# uploaded files
+uploads/
+uploads-test/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# private build instructions
+CLAUDE.md
+
+# Playwright screenshots made while developing
+.playwright-mcp/

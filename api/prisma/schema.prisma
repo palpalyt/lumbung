@@ -1,0 +1,341 @@
+// Lumbung database schema (SQLite). Every table that holds shop data carries a businessId,
+// either directly or through its parent, so each query can be scoped to the logged-in business.
+// All money columns are whole Rupiah stored as Int: never floats, because 0.1 + 0.2 != 0.3.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  OWNER
+  STAFF
+}
+
+enum Unit {
+  pcs
+  kg
+  liter
+  pack
+  box
+}
+
+enum PaymentMethod {
+  CASH
+  TRANSFER
+  QRIS
+}
+
+enum SaleStatus {
+  COMPLETED
+  VOIDED
+}
+
+enum PurchaseOrderStatus {
+  DRAFT
+  ORDERED
+  RECEIVED
+  CANCELLED
+}
+
+enum MovementType {
+  SALE
+  SALE_VOID
+  PURCHASE
+  ADJUSTMENT
+}
+
+enum AdjustmentReason {
+  DAMAGED
+  EXPIRED
+  LOST
+  COUNT_CORRECTION
+}
+
+model Business {
+  id        String   @id @default(cuid())
+  name      String
+  address   String?
+  phone     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users          User[]
+  invites        Invite[]
+  categories     Category[]
+  products       Product[]
+  suppliers      Supplier[]
+  purchaseOrders PurchaseOrder[]
+  sales          Sale[]
+  stockMovements StockMovement[]
+}
+
+model User {
+  id           String   @id @default(cuid())
+  businessId   String
+  name         String
+  // Email is unique across the whole app, so login only needs email + password.
+  email        String   @unique
+  passwordHash String
+  role         Role
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  business                Business        @relation(fields: [businessId], references: [id])
+  refreshTokens           RefreshToken[]
+  invitesSent             Invite[]
+  salesCreated            Sale[]          @relation("SaleCreatedBy")
+  salesVoided             Sale[]          @relation("SaleVoidedBy")
+  purchaseOrdersCreated   PurchaseOrder[] @relation("PurchaseOrderCreatedBy")
+  purchaseOrdersReceived  PurchaseOrder[] @relation("PurchaseOrderReceivedBy")
+  stockMovements          StockMovement[]
+  attachmentsUploaded     Attachment[]
+
+  @@index([businessId])
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String
+  // SHA-256 of the refresh JWT. We never store the token itself.
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Invite {
+  id          String    @id @default(cuid())
+  businessId  String
+  email       String
+  tokenHash   String    @unique
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  invitedById String
+  createdAt   DateTime  @default(now())
+
+  business  Business @relation(fields: [businessId], references: [id])
+  invitedBy User     @relation(fields: [invitedById], references: [id])
+
+  @@index([businessId])
+}
+
+model Category {
+  id         String   @id @default(cuid())
+  businessId String
+  name       String
+  createdAt  DateTime @default(now())
+
+  business Business  @relation(fields: [businessId], references: [id])
+  products Product[]
+
+  @@unique([businessId, name])
+}
+
+model Product {
+  id                String    @id @default(cuid())
+  businessId        String
+  categoryId        String
+  name              String
+  sku               String
+  unit              Unit      @default(pcs)
+  costPrice         Int
+  sellPrice         Int
+  stock             Int       @default(0)
+  minStock          Int       @default(0)
+  description       String?
+  archivedAt        DateTime?
+  // When we last emailed a low-stock alert, so the owner gets at most one per product per day.
+  lowStockAlertedAt DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  business           Business            @relation(fields: [businessId], references: [id])
+  category           Category            @relation(fields: [categoryId], references: [id])
+  images             ProductImage[]
+  saleItems          SaleItem[]
+  purchaseOrderItems PurchaseOrderItem[]
+  stockMovements     StockMovement[]
+
+  @@unique([businessId, sku])
+  @@index([businessId, name])
+  @@index([businessId, createdAt])
+  @@index([categoryId])
+}
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  productId String
+  filename  String   @unique
+  mimeType  String
+  size      Int
+  // Lowest position is the thumbnail.
+  position  Int
+  createdAt DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+}
+
+model Supplier {
+  id          String    @id @default(cuid())
+  businessId  String
+  name        String
+  contactName String?
+  email       String?
+  phone       String?
+  address     String?
+  archivedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  business       Business        @relation(fields: [businessId], references: [id])
+  purchaseOrders PurchaseOrder[]
+
+  @@index([businessId, name])
+}
+
+model PurchaseOrder {
+  id           String              @id @default(cuid())
+  businessId   String
+  supplierId   String
+  number       String
+  status       PurchaseOrderStatus @default(DRAFT)
+  expectedDate DateTime?
+  note         String?
+  totalCost    Int
+  createdById  String
+  orderedAt    DateTime?
+  receivedAt   DateTime?
+  receivedById String?
+  cancelledAt  DateTime?
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+
+  business    Business            @relation(fields: [businessId], references: [id])
+  supplier    Supplier            @relation(fields: [supplierId], references: [id])
+  createdBy   User                @relation("PurchaseOrderCreatedBy", fields: [createdById], references: [id])
+  receivedBy  User?               @relation("PurchaseOrderReceivedBy", fields: [receivedById], references: [id])
+  items       PurchaseOrderItem[]
+  attachments Attachment[]
+  movements   StockMovement[]
+
+  @@unique([businessId, number])
+  @@index([businessId, status])
+  @@index([businessId, createdAt])
+  @@index([supplierId])
+}
+
+model PurchaseOrderItem {
+  id              String @id @default(cuid())
+  purchaseOrderId String
+  productId       String
+  quantity        Int
+  unitCost        Int
+
+  purchaseOrder PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  product       Product       @relation(fields: [productId], references: [id])
+
+  @@index([purchaseOrderId])
+  @@index([productId])
+}
+
+model Attachment {
+  id              String   @id @default(cuid())
+  purchaseOrderId String
+  // The name on disk is generated by the server; originalName is only shown in the UI.
+  filename        String   @unique
+  originalName    String
+  mimeType        String
+  size            Int
+  uploadedById    String
+  createdAt       DateTime @default(now())
+
+  purchaseOrder PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  uploadedBy    User          @relation(fields: [uploadedById], references: [id])
+
+  @@index([purchaseOrderId])
+}
+
+model Sale {
+  id            String        @id @default(cuid())
+  businessId    String
+  number        String
+  status        SaleStatus    @default(COMPLETED)
+  paymentMethod PaymentMethod
+  customerName  String?
+  // Both totals are computed by the server from the item snapshots.
+  total         Int
+  totalCost     Int
+  createdById   String
+  voidedAt      DateTime?
+  voidedById    String?
+  createdAt     DateTime      @default(now())
+
+  business  Business        @relation(fields: [businessId], references: [id])
+  createdBy User            @relation("SaleCreatedBy", fields: [createdById], references: [id])
+  voidedBy  User?           @relation("SaleVoidedBy", fields: [voidedById], references: [id])
+  items     SaleItem[]
+  movements StockMovement[]
+
+  @@unique([businessId, number])
+  @@index([businessId, createdAt])
+  @@index([businessId, status])
+  @@index([createdById])
+}
+
+model SaleItem {
+  id          String @id @default(cuid())
+  saleId      String
+  productId   String
+  // Snapshots: copied from the product at the moment of sale, so old receipts and profit
+  // stay correct even after the product is renamed or its prices change.
+  productName String
+  unitPrice   Int
+  unitCost    Int
+  quantity    Int
+  subtotal    Int
+
+  sale    Sale    @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+
+  @@index([saleId])
+  @@index([productId])
+}
+
+model StockMovement {
+  id              String            @id @default(cuid())
+  businessId      String
+  productId       String
+  type            MovementType
+  // Signed change: negative when stock goes out, positive when it comes in.
+  quantity        Int
+  // Stock right after this movement, so the ledger shows a running balance without re-adding history.
+  stockAfter      Int
+  reason          AdjustmentReason?
+  note            String?
+  saleId          String?
+  purchaseOrderId String?
+  createdById     String
+  createdAt       DateTime          @default(now())
+
+  business      Business       @relation(fields: [businessId], references: [id])
+  product       Product        @relation(fields: [productId], references: [id])
+  sale          Sale?          @relation(fields: [saleId], references: [id])
+  purchaseOrder PurchaseOrder? @relation(fields: [purchaseOrderId], references: [id])
+  createdBy     User           @relation(fields: [createdById], references: [id])
+
+  @@index([businessId, createdAt])
+  @@index([productId, createdAt])
+  @@index([businessId, type])
+}

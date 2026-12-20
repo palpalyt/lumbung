@@ -1,0 +1,121 @@
+/* Design tokens and base styles. Components only use these token names (bg-surface, text-ink-2,
+   rounded-card...), never raw hex values, so the whole look can be changed from this one file. */
+@import 'tailwindcss';
+
+@theme {
+  /* Remove Tailwind's default palette: only our tokens exist, so nobody can sneak in blue-500. */
+  --color-*: initial;
+
+  --color-bg: #f3f3f1;
+  --color-surface: #ebebe9;
+  --color-surface-2: #e8e8e6;
+  --color-line: #c9c9c6;
+  --color-ink: #1a1a1a;
+  --color-ink-2: #4a4a4a;
+  --color-ink-3: #9a9a9a;
+  --color-dark: #1d1d1d;
+  --color-dark-2: #2a2a2a;
+  --color-dark-3: #2c2c2c;
+  --color-on-dark: #f2f2f2;
+  --color-on-dark-2: #cfcfcf;
+  --color-on-dark-3: #8f8f8f;
+  --color-pill-on-dark: #e6e6e6;
+  --color-accent: #f8a5c6;
+  --color-accent-hover: #f291b8;
+  --color-accent-strong: #ec4f8f;
+  --color-success: #2f7d4f;
+  --color-success-on-dark: #7ddc9a;
+  --color-warning: #f5c56b;
+  --color-danger: #c2185b;
+  --color-danger-on-dark: #ff8fb8;
+
+  --font-sans: 'Geist', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+  --radius-btn: 10px;
+  --radius-tile: 12px;
+  --radius-card: 14px;
+  --radius-section: 18px;
+
+  /* Heading sizes with their tight tracking (Geist Medium). */
+  --text-hero: 80px;
+  --text-hero--letter-spacing: -2.8px;
+  --text-hero--line-height: 1;
+  --text-display: 56px;
+  --text-display--letter-spacing: -1.7px;
+  --text-display--line-height: 1.05;
+  --text-title: 26px;
+  --text-title--letter-spacing: -0.5px;
+  --text-title--line-height: 1.2;
+  --text-heading: 22px;
+  --text-heading--letter-spacing: -0.2px;
+  --text-heading--line-height: 1.25;
+  --text-body: 15px;
+  --text-body--line-height: 1.5;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 1.5;
+
+  --animate-shake: shake 260ms ease-out;
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-3px); }
+  }
+}
+
+/* Geist Mono uppercase labels: buttons, nav, table headers and tags. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+@utility tag-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-ink-2);
+    /* Every number lines up in columns (prices, stock, totals). */
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--color-ink);
+    font-weight: 500;
+    margin: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-strong);
+    outline-offset: 2px;
+  }
+
+  input, select, textarea, button {
+    font: inherit;
+    color: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
