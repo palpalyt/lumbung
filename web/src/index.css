@@ -54,14 +54,6 @@
   --text-body--line-height: 1.5;
   --text-body-lg: 16px;
   --text-body-lg--line-height: 1.5;
-
-  --animate-shake: shake 260ms ease-out;
-  @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-6px); }
-    50% { transform: translateX(5px); }
-    75% { transform: translateX(-3px); }
-  }
 }
 
 /* Geist Mono uppercase labels: buttons, nav, table headers and tags. */

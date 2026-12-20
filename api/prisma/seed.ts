@@ -17,6 +17,7 @@ import bcrypt from 'bcryptjs';
 import { randomUUID } from 'node:crypto';
 import { copyFileSync, mkdirSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { clearDatabase } from './clear-database';
 import { DAY_MS, formatDocumentNumber, jakartaDateKey, startOfJakartaDay } from '../src/common/jakarta-time';
 import { generateSku } from '../src/products/sku';
 
@@ -113,26 +114,8 @@ function copySeedFile(source: string, folder: 'products' | 'documents', extensio
   return filename;
 }
 
-async function clearDatabase() {
-  // Children first, so foreign keys never block a delete.
-  await prisma.stockMovement.deleteMany();
-  await prisma.saleItem.deleteMany();
-  await prisma.sale.deleteMany();
-  await prisma.attachment.deleteMany();
-  await prisma.purchaseOrderItem.deleteMany();
-  await prisma.purchaseOrder.deleteMany();
-  await prisma.supplier.deleteMany();
-  await prisma.productImage.deleteMany();
-  await prisma.product.deleteMany();
-  await prisma.category.deleteMany();
-  await prisma.invite.deleteMany();
-  await prisma.refreshToken.deleteMany();
-  await prisma.user.deleteMany();
-  await prisma.business.deleteMany();
-}
-
 async function main() {
-  await clearDatabase();
+  await clearDatabase(prisma);
   rmSync(uploadDir, { recursive: true, force: true });
   mkdirSync(join(uploadDir, 'products'), { recursive: true });
   mkdirSync(join(uploadDir, 'documents'), { recursive: true });

@@ -13,6 +13,17 @@ Short notes on the choices behind Lumbung, newest at the bottom of each section.
 - **IDs are cuid strings.** They can't be guessed by counting up, and an unknown id is simply a 404.
 - **Dates use a fixed UTC+7 offset.** Jakarta (WIB) has no daylight saving time, so "today" and the date in `INV-YYYYMMDD-XXXX` can be computed without a timezone library.
 
+## Auth and access
+
+- **Global guards instead of decorating every route.** `JwtAuthGuard` and `RolesGuard` are registered as `APP_GUARD`, so a new route is protected by default and has to opt out with `@Public()`. Forgetting a decorator can't open a hole.
+- **The guard reloads the user from the database on each request.** It costs one small query, but a deactivated staff member is locked out immediately instead of after their 15-minute access token expires, and the role always comes from the database.
+- **No Passport.** `@nestjs/jwt` plus a 40-line guard is easier to read and explain than a Passport strategy.
+- **Refresh tokens are rotated and revoked with `updateMany(... revokedAt: null)`.** Only one request can use a refresh token, even if two tabs refresh at the same moment. The web app also shares one in-flight refresh between all callers for the same reason.
+- **The refresh cookie has `path=/api/auth`**, so it is only sent to the auth routes, not with every API request.
+- **Another business's record returns 404, not 403.** Every lookup includes `businessId` from the logged-in user. A 403 would confirm that the id exists in another shop.
+- **Same message for unknown email and wrong password** (`401 Email or password is wrong`), so the login form can't be used to find out which emails are registered.
+- **Email sending never fails a request.** `MailService.send` logs and swallows errors, and callers fire it after their transaction has committed.
+
 ## Money
 
 - **All amounts are whole Rupiah in 32-bit `Int` columns** (max Rp 2.147.483.647). Floats are never used for money because they can't represent amounts exactly.

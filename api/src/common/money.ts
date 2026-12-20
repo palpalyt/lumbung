@@ -12,3 +12,8 @@ export function assertTotalWithinLimit(...totals: number[]) {
     throw new BadRequestException('Total is too large');
   }
 }
+
+/** "Rp 25.000", the same format the web app uses. */
+export function formatRupiah(amount: number): string {
+  return `Rp ${new Intl.NumberFormat('id-ID').format(amount)}`;
+}
