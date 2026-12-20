@@ -1,19 +1,22 @@
 // One product: photos and details on the wide left column, stock and prices in a narrow dark
 // panel on the right, quick actions at the top, and the stock history ledger underneath.
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { Tag } from '../../components/badge';
 import { Button, buttonClass } from '../../components/button';
 import { Dialog } from '../../components/dialog';
+import { EmptyState } from '../../components/empty-state';
 import { PageHeader } from '../../components/page-header';
-import { Skeleton } from '../../components/skeleton';
+import { Pagination } from '../../components/pagination';
+import { Skeleton, SkeletonRows } from '../../components/skeleton';
 import { useToast } from '../../components/toast';
 import { useCurrentUser } from '../../features/auth/auth-context';
 import { ProductThumb, StockBadge } from '../../features/products/product-bits';
+import { MovementList } from '../../features/stock/movement-list';
 import { api, productImageUrl } from '../../lib/api';
 import { formatNumber, formatRupiah } from '../../lib/format';
-import type { ProductDetail } from '../../lib/types';
+import type { Paginated, ProductDetail, StockMovement } from '../../lib/types';
 import { NotFoundPage } from '../error-pages';
 
 function Gallery({ product }: { product: ProductDetail }) {
@@ -88,7 +91,7 @@ export function ProductDetailPage() {
     return (
       <div className="flex flex-col gap-6">
         <Skeleton className="h-14 w-1/2" />
-        <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.6fr_1fr]">
           <Skeleton className="aspect-[4/3] rounded-section" />
           <Skeleton className="h-64 rounded-section" />
         </div>
@@ -117,6 +120,11 @@ export function ProductDetailPage() {
               <Link to={`/products/${product.id}/edit`} className={buttonClass('secondary')}>
                 Edit
               </Link>
+              {!product.archivedAt && (
+                <Link to={`/stock/adjust?productId=${product.id}`} className={buttonClass('secondary')}>
+                  Adjust stock
+                </Link>
+              )}
               {product.archivedAt ? (
                 <Button variant="secondary" pending={restore.isPending} onClick={() => restore.mutate()}>
                   Restore
@@ -145,7 +153,7 @@ export function ProductDetailPage() {
         </div>
       </Dialog>
 
-      <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.6fr_1fr]">
         <div className="flex flex-col gap-6">
           <Gallery product={product} />
           {product.description && <p className="max-w-2xl">{product.description}</p>}
@@ -184,6 +192,37 @@ export function ProductDetailPage() {
           </dl>
         </aside>
       </div>
+
+      <StockHistory productId={product.id} />
     </>
+  );
+}
+
+function StockHistory({ productId }: { productId: string }) {
+  const [page, setPage] = useState(1);
+  const history = useQuery({
+    queryKey: ['stock-movements', { productId, page }],
+    queryFn: () => api<Paginated<StockMovement>>('/stock/movements', { query: { productId, page, limit: 10 } }),
+    placeholderData: keepPreviousData,
+  });
+
+  return (
+    <section aria-labelledby="history-heading" className="mt-12">
+      <h2 id="history-heading" className="mb-4 text-heading">
+        Stock history
+      </h2>
+      {history.isPending ? (
+        <SkeletonRows rows={4} />
+      ) : history.isError ? (
+        <EmptyState message={history.error.message} />
+      ) : history.data.data.length === 0 ? (
+        <EmptyState message="No movements yet. The first sale, delivery or stock count will start the history." />
+      ) : (
+        <>
+          <MovementList movements={history.data.data} showProduct={false} />
+          <Pagination meta={history.data.meta} onPage={setPage} />
+        </>
+      )}
+    </section>
   );
 }

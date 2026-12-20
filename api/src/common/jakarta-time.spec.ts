@@ -1,4 +1,4 @@
-import { formatDocumentNumber, jakartaDateKey, nextSequence, startOfJakartaDay } from './jakarta-time';
+import { formatDocumentNumber, jakartaDateKey, jakartaDayRange, nextSequence, startOfJakartaDay } from './jakarta-time';
 
 describe('jakarta-time', () => {
   it('uses the Jakarta date, not the UTC date, near midnight', () => {
@@ -17,5 +17,15 @@ describe('jakarta-time', () => {
   it('continues the sequence from the latest number of the day', () => {
     expect(nextSequence(undefined)).toBe(1);
     expect(nextSequence('PO-20261221-0012')).toBe(13);
+  });
+});
+
+describe('jakartaDayRange', () => {
+  it('covers whole Jakarta days, including the whole "to" day', () => {
+    expect(jakartaDayRange('2026-12-01', '2026-12-02')).toEqual({
+      gte: new Date('2026-11-30T17:00:00.000Z'),
+      lt: new Date('2026-12-02T17:00:00.000Z'),
+    });
+    expect(jakartaDayRange()).toBeUndefined();
   });
 });

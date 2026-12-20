@@ -77,7 +77,7 @@ export function SettingsPage() {
   return (
     <>
       <PageHeader title="Settings" description={isOwner ? 'Your shop’s details and your account.' : 'Only the owner can change shop details.'} />
-      <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.6fr_1fr]">
         <section className="rounded-section bg-surface p-6 sm:p-8">
           <h2 className="mb-6 text-heading">Shop</h2>
           {business.data ? (

@@ -34,3 +34,18 @@ Short notes on the choices behind Lumbung, newest at the bottom of each section.
 
 - **The seed replays history in time order.** Purchase receipts and sales are sorted by time and applied one by one, so each `StockMovement.stockAfter` matches the product's real running balance.
 - **The seed uses a fixed random seed**, so every `pnpm db:reset` produces the same demo story for the video.
+
+## Products and uploads
+
+- **Uploads go to memory first, then to disk.** Multer keeps the file in memory while the type and size are checked; only then does `FileStorageService` write it under a server-generated UUID name, and it deletes the files again if the database write fails.
+- **Cost prices are removed for STAFF in the service, not hidden in the UI.** `hideCosts()` strips `costPrice`, `totalCost`, `unitCost` and `profit` from responses, so a staff member can't read them even with the browser's dev tools.
+- **Archive instead of delete when history exists.** A product or supplier used by a sale or purchase order is archived (`archivedAt`), so old receipts and orders keep pointing at a real row.
+
+## Sales and stock
+
+- **Overselling is stopped by the database, not by a read-then-check.** Each sale line runs `updateMany({ where: { id, stock: { gte: qty } }, data: { stock: { decrement: qty } } })` inside a `$transaction`; if it matches 0 rows the whole transaction rolls back. SQLite with `connection_limit=1` also runs write transactions one at a time, which the race-condition test relies on.
+- **Sale items store snapshots** (`productName`, `unitPrice`, `unitCost`), so repricing or renaming a product never rewrites an old receipt or its profit.
+- **Voiding keeps the sale** with status `VOIDED` and writes `SALE_VOID` movements. The status change is a conditional update (`COMPLETED → VOIDED`), so voiding twice can't return the stock twice.
+- **Every stock change writes a `StockMovement` with `stockAfter`.** The product page shows this ledger with the running balance; a product's opening stock is its first `ADJUSTMENT` movement, so the ledger always adds up to the current stock.
+- **Low-stock alerts run after the commit** and mark `lowStockAlertedAt` before emailing, so the owner gets at most one email per product per Jakarta day. The email itself is not awaited, so a slow SMTP server never slows down the cashier.
+- **Document numbers** (`INV-YYYYMMDD-XXXX`) count per business per Jakarta day, computed inside the same transaction as the sale.

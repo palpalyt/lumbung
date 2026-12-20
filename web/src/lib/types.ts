@@ -88,3 +88,47 @@ export interface ProductDetail extends Omit<ProductListItem, 'thumbnail'> {
   images: ProductImage[];
   updatedAt: string;
 }
+
+export interface SaleListItem {
+  id: string;
+  number: string;
+  status: SaleStatus;
+  paymentMethod: PaymentMethod;
+  customerName: string | null;
+  total: number;
+  totalCost?: number;
+  createdAt: string;
+  createdBy: { id: string; name: string };
+  itemCount: number;
+}
+
+export interface SaleItem {
+  id: string;
+  productId: string;
+  productName: string;
+  quantity: number;
+  unitPrice: number;
+  unitCost?: number;
+  subtotal: number;
+}
+
+export interface SaleDetail extends Omit<SaleListItem, 'itemCount'> {
+  items: SaleItem[];
+  profit?: number;
+  voidedAt: string | null;
+  voidedBy: { id: string; name: string } | null;
+}
+
+export interface StockMovement {
+  id: string;
+  type: MovementType;
+  quantity: number;
+  stockAfter: number;
+  reason: AdjustmentReason | null;
+  note: string | null;
+  createdAt: string;
+  product: { id: string; name: string; sku: string; unit: Unit };
+  createdBy: { id: string; name: string };
+  sale: { id: string; number: string } | null;
+  purchaseOrder: { id: string; number: string } | null;
+}

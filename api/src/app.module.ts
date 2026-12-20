@@ -13,6 +13,8 @@ import { EnvironmentVariables, validateEnv } from './config/env.validation';
 import { MailModule } from './mail/mail.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { ProductsModule } from './products/products.module';
+import { SalesModule } from './sales/sales.module';
+import { StockModule } from './stock/stock.module';
 import { UploadsModule } from './uploads/uploads.module';
 import { UsersModule } from './users/users.module';
 
@@ -39,6 +41,8 @@ import { UsersModule } from './users/users.module';
     UploadsModule,
     CategoriesModule,
     ProductsModule,
+    StockModule,
+    SalesModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: ThrottlerGuard },

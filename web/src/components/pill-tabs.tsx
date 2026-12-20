@@ -37,7 +37,8 @@ export function PillTabs<T extends string>({
                 transition={{ type: 'spring', bounce: 0.15, duration: 0.3 }}
               />
             )}
-            <span className="relative">{option.label}</span>
+            {/* z-10 keeps every label above the highlight while it slides past other buttons. */}
+            <span className="relative z-10">{option.label}</span>
           </button>
         );
       })}

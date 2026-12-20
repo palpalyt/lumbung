@@ -17,7 +17,12 @@ import { LandingPage } from './pages/landing-page';
 import { ProductDetailPage } from './pages/products/product-detail-page';
 import { ProductFormPage } from './pages/products/product-form-page';
 import { ProductsPage } from './pages/products/products-page';
+import { NewSalePage } from './pages/sales/new-sale-page';
+import { SaleDetailPage } from './pages/sales/sale-detail-page';
+import { SalesPage } from './pages/sales/sales-page';
 import { SettingsPage } from './pages/settings-page';
+import { AdjustStockPage } from './pages/stock/adjust-stock-page';
+import { StockPage } from './pages/stock/stock-page';
 import { TeamPage } from './pages/team-page';
 
 const queryClient = new QueryClient({
@@ -58,6 +63,11 @@ const router = createBrowserRouter([
               { path: '/products/new', element: <OwnerOnly><ProductFormPage /></OwnerOnly> },
               { path: '/products/:id', element: <ProductDetailPage /> },
               { path: '/products/:id/edit', element: <OwnerOnly><ProductFormPage /></OwnerOnly> },
+              { path: '/sales', element: <SalesPage /> },
+              { path: '/sales/new', element: <NewSalePage /> },
+              { path: '/sales/:id', element: <SaleDetailPage /> },
+              { path: '/stock', element: <StockPage /> },
+              { path: '/stock/adjust', element: <OwnerOnly><AdjustStockPage /></OwnerOnly> },
               { path: '/categories', element: <OwnerOnly><CategoriesPage /></OwnerOnly> },
               { path: '/team', element: <OwnerOnly><TeamPage /></OwnerOnly> },
               { path: '/settings', element: <SettingsPage /> },

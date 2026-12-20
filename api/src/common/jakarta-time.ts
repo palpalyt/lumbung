@@ -24,3 +24,15 @@ export function formatDocumentNumber(prefix: 'INV' | 'PO', date: Date, sequence:
 export function nextSequence(latestNumber: string | undefined): number {
   return latestNumber ? Number(latestNumber.slice(-4)) + 1 : 1;
 }
+
+/**
+ * Turns "from" and "to" dates (YYYY-MM-DD, as typed in the shop) into a filter covering
+ * whole Jakarta days: from 00:00 WIB on `from` up to, but not including, 00:00 after `to`.
+ */
+export function jakartaDayRange(from?: string, to?: string): { gte?: Date; lt?: Date } | undefined {
+  if (!from && !to) return undefined;
+  return {
+    gte: from ? new Date(`${from}T00:00:00+07:00`) : undefined,
+    lt: to ? new Date(new Date(`${to}T00:00:00+07:00`).getTime() + DAY_MS) : undefined,
+  };
+}
