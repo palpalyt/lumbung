@@ -191,3 +191,40 @@ export interface PurchaseOrderDetail {
   createdBy: UserRef;
   receivedBy: UserRef | null;
 }
+
+export interface PeriodSummary {
+  revenue: number;
+  profit: number;
+  salesCount: number;
+  averageSale: number;
+}
+
+export interface LowStockProduct {
+  id: string;
+  name: string;
+  sku: string;
+  unit: Unit;
+  stock: number;
+  minStock: number;
+}
+
+export interface ProductPerformance {
+  productId: string;
+  name: string;
+  quantity: number;
+  profit: number;
+}
+
+export interface OwnerDashboard {
+  periods: { today: PeriodSummary; week: PeriodSummary; month: PeriodSummary };
+  chart: { date: string; revenue: number; profit: number }[];
+  topProducts: { byQuantity: ProductPerformance[]; byProfit: ProductPerformance[] };
+  lowStock: LowStockProduct[];
+  inventoryValue: number;
+  onboarding: { addProduct: boolean; addSupplier: boolean; inviteStaff: boolean; firstSale: boolean };
+}
+
+export interface StaffDashboard {
+  mySalesToday: { revenue: number; salesCount: number };
+  lowStock: LowStockProduct[];
+}

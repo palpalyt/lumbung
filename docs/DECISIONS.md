@@ -58,3 +58,11 @@ Short notes on the choices behind Lumbung, newest at the bottom of each section.
 - **The PO unit cost comes from the owner**, unlike sale prices. It is the supplier's quote, which the server can't look up; the total is still computed on the server and capped by the money guard.
 - **Only drafts can be edited** (`PUT` replaces the items). Once ordered, the PO is a promise to the supplier and only its status changes.
 - **Attachments are served by a guarded route** that looks the file up through its purchase order's `businessId`, so another shop gets a 404. The web app fetches the file with the token and opens it as a blob URL, because a plain link can't send the `Authorization` header.
+
+## Dashboard
+
+- **"Voided sales never count" lives in one function**, `countedSalesWhere()` in `dashboard-math.ts`, which every dashboard query uses.
+- **Sums are computed in JavaScript, never stored.** The service loads the last 30 days of completed sales (a few hundred rows for a small shop) and the pure functions in `dashboard-math.ts` add them up. JavaScript numbers are exact up to 9 quadrillion, so the Int column limit never applies to totals. The pure functions are unit-tested with hand-made data.
+- **Top products use the sale items' cost snapshots**, so profit is what was really made at the time, even if the cost price has changed since.
+- **Chart colours were checked with a colour-blindness validator.** The brand pink `accent` is too light for a line on the light card, so revenue uses `accent-strong` and profit uses `success` (they pass CVD separation). Because the pink is still slightly under 3:1 against the card, the chart has a legend and a "View as a table" option with the same numbers.
+- **Staff get their own endpoint** (`/dashboard/staff`) with only their sales today and the low-stock list, instead of the owner's endpoint with fields removed.
