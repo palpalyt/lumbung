@@ -66,3 +66,10 @@ Short notes on the choices behind Lumbung, newest at the bottom of each section.
 - **Top products use the sale items' cost snapshots**, so profit is what was really made at the time, even if the cost price has changed since.
 - **Chart colours were checked with a colour-blindness validator.** The brand pink `accent` is too light for a line on the light card, so revenue uses `accent-strong` and profit uses `success` (they pass CVD separation). Because the pink is still slightly under 3:1 against the card, the chart has a legend and a "View as a table" option with the same numbers.
 - **Staff get their own endpoint** (`/dashboard/staff`) with only their sales today and the low-stock list, instead of the owner's endpoint with fields removed.
+
+## Testing and setup
+
+- **One Jest config for unit and e2e tests**, so `pnpm test:cov` measures both together. E2E tests use a real SQLite file (`test.db`) migrated once in `globalSetup`, and every test starts from a clean fixture (two shops, three users).
+- **The test settings are committed** as `api/test/test.env`. Every value is a fake placeholder and the database is a throwaway file, so a fresh clone can run the tests without copying anything. `setup-env.ts` refuses to run if the database URL doesn't contain "test".
+- **`pnpm install` creates `api/.env` from `.env.example`** when it is missing (a one-line Node script, so it also works on Windows). The real `.env` is never committed.
+- **The mail service is mocked in e2e tests** with a Jest spy on `MailService.send`, so tests assert who got which email without any network.

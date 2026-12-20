@@ -7,7 +7,7 @@ import { EnvironmentVariables } from '../config/env.validation';
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
   constructor(config: ConfigService<EnvironmentVariables, true>) {
-    // Pass the URL explicitly so tests always hit the test database from .env.test.
+    // Pass the URL explicitly so tests always hit the test database from test/test.env.
     super({ datasourceUrl: config.get('DATABASE_URL', { infer: true }) });
   }
 

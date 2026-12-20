@@ -25,7 +25,7 @@ import { UsersModule } from './users/users.module';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
-      envFilePath: process.env.NODE_ENV === 'test' ? '.env.test' : '.env',
+      envFilePath: process.env.NODE_ENV === 'test' ? 'test/test.env' : '.env',
       validate: validateEnv,
     }),
     ThrottlerModule.forRootAsync({
