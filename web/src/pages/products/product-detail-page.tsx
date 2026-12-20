@@ -1,0 +1,189 @@
+// One product: photos and details on the wide left column, stock and prices in a narrow dark
+// panel on the right, quick actions at the top, and the stock history ledger underneath.
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useState } from 'react';
+import { Link, useParams } from 'react-router';
+import { Tag } from '../../components/badge';
+import { Button, buttonClass } from '../../components/button';
+import { Dialog } from '../../components/dialog';
+import { PageHeader } from '../../components/page-header';
+import { Skeleton } from '../../components/skeleton';
+import { useToast } from '../../components/toast';
+import { useCurrentUser } from '../../features/auth/auth-context';
+import { ProductThumb, StockBadge } from '../../features/products/product-bits';
+import { api, productImageUrl } from '../../lib/api';
+import { formatNumber, formatRupiah } from '../../lib/format';
+import type { ProductDetail } from '../../lib/types';
+import { NotFoundPage } from '../error-pages';
+
+function Gallery({ product }: { product: ProductDetail }) {
+  const [active, setActive] = useState(0);
+  if (product.images.length === 0) {
+    return (
+      <div className="flex aspect-[4/3] items-center justify-center rounded-section bg-surface">
+        <ProductThumb name={product.name} filename={null} />
+      </div>
+    );
+  }
+  const current = product.images[Math.min(active, product.images.length - 1)];
+  return (
+    <div className="flex flex-col gap-3">
+      <img src={productImageUrl(current.filename)} alt={product.name} className="aspect-[4/3] w-full rounded-section bg-surface object-contain" />
+      {product.images.length > 1 && (
+        <div className="flex gap-2">
+          {product.images.map((image, index) => (
+            <button
+              key={image.id}
+              type="button"
+              aria-label={`Show photo ${index + 1}`}
+              onClick={() => setActive(index)}
+              className={`overflow-hidden rounded-tile border-2 ${index === active ? 'border-accent-strong' : 'border-transparent'}`}
+            >
+              <img src={productImageUrl(image.filename)} alt="" className="size-14 object-cover" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function ProductDetailPage() {
+  const { id } = useParams();
+  const user = useCurrentUser();
+  const isOwner = user.role === 'OWNER';
+  const queryClient = useQueryClient();
+  const toast = useToast();
+  const [confirmArchive, setConfirmArchive] = useState(false);
+
+  const query = useQuery({ queryKey: ['product', id], queryFn: () => api<ProductDetail>(`/products/${id}`) });
+
+  const archive = useMutation({
+    mutationFn: () => api<{ archived: boolean }>(`/products/${id}`, { method: 'DELETE' }),
+    onSuccess: ({ archived }) => {
+      void queryClient.invalidateQueries({ queryKey: ['products'] });
+      setConfirmArchive(false);
+      if (archived) {
+        void queryClient.invalidateQueries({ queryKey: ['product', id] });
+        toast('Archived. Its sales history is kept.');
+      } else {
+        toast('Product deleted');
+        window.history.back();
+      }
+    },
+    onError: (error) => toast(error.message, 'error'),
+  });
+
+  const restore = useMutation({
+    mutationFn: () => api<ProductDetail>(`/products/${id}`, { method: 'PATCH', body: { archived: false } }),
+    onSuccess: (product) => {
+      queryClient.setQueryData(['product', id], product);
+      void queryClient.invalidateQueries({ queryKey: ['products'] });
+      toast('Product is back in the list');
+    },
+  });
+
+  if (query.isError) return <NotFoundPage />;
+  if (!query.data) {
+    return (
+      <div className="flex flex-col gap-6">
+        <Skeleton className="h-14 w-1/2" />
+        <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+          <Skeleton className="aspect-[4/3] rounded-section" />
+          <Skeleton className="h-64 rounded-section" />
+        </div>
+      </div>
+    );
+  }
+
+  const product = query.data;
+  const margin = product.costPrice !== undefined ? product.sellPrice - product.costPrice : null;
+
+  return (
+    <>
+      <PageHeader
+        back={{ to: '/products', label: 'Products' }}
+        eyebrow={
+          <div className="flex flex-wrap items-center gap-2">
+            <Tag>{product.sku}</Tag>
+            <span className="text-ink-3">{product.category.name}</span>
+            {product.archivedAt && <span className="tag-mono text-danger">Archived</span>}
+          </div>
+        }
+        title={product.name}
+        actions={
+          isOwner && (
+            <>
+              <Link to={`/products/${product.id}/edit`} className={buttonClass('secondary')}>
+                Edit
+              </Link>
+              {product.archivedAt ? (
+                <Button variant="secondary" pending={restore.isPending} onClick={() => restore.mutate()}>
+                  Restore
+                </Button>
+              ) : (
+                <Button variant="danger" onClick={() => setConfirmArchive(true)}>
+                  Archive
+                </Button>
+              )}
+            </>
+          )
+        }
+      />
+
+      <Dialog open={confirmArchive} onClose={() => setConfirmArchive(false)} title="Archive this product?">
+        <p>
+          It disappears from the product list and the sales screen. If it was ever sold or ordered, its history stays; if not, it is deleted.
+        </p>
+        <div className="flex justify-end gap-3">
+          <Button variant="secondary" onClick={() => setConfirmArchive(false)}>
+            Keep it
+          </Button>
+          <Button variant="danger" pending={archive.isPending} pendingLabel="Archiving…" onClick={() => archive.mutate()}>
+            Archive
+          </Button>
+        </div>
+      </Dialog>
+
+      <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+        <div className="flex flex-col gap-6">
+          <Gallery product={product} />
+          {product.description && <p className="max-w-2xl">{product.description}</p>}
+        </div>
+
+        <aside className="flex h-fit flex-col gap-6 rounded-section bg-dark p-6 text-on-dark-2 sm:p-8">
+          <div>
+            <p className="tag-mono text-on-dark-3">In stock</p>
+            <p className="mt-1 text-display font-medium text-on-dark">
+              {formatNumber(product.stock)} <span className="text-heading text-on-dark-2">{product.unit}</span>
+            </p>
+            <div className="mt-2 flex items-center gap-3">
+              <span className="rounded-full bg-on-dark px-3 py-1">
+                <StockBadge status={product.stockStatus} />
+              </span>
+              <span>Minimum {product.minStock}</span>
+            </div>
+          </div>
+          <dl className="grid grid-cols-2 gap-4 border-t border-dark-3 pt-6">
+            <div>
+              <dt className="tag-mono text-on-dark-3">Selling price</dt>
+              <dd className="m-0 text-heading text-on-dark">{formatRupiah(product.sellPrice)}</dd>
+            </div>
+            {product.costPrice !== undefined && (
+              <div>
+                <dt className="tag-mono text-on-dark-3">Cost price</dt>
+                <dd className="m-0 text-heading text-on-dark">{formatRupiah(product.costPrice)}</dd>
+              </div>
+            )}
+            {margin !== null && (
+              <div className="col-span-2">
+                <dt className="tag-mono text-on-dark-3">Profit per {product.unit}</dt>
+                <dd className={`m-0 ${margin < 0 ? 'text-danger-on-dark' : 'text-success-on-dark'}`}>{formatRupiah(margin)}</dd>
+              </div>
+            )}
+          </dl>
+        </aside>
+      </div>
+    </>
+  );
+}

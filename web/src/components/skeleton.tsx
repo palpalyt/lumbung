@@ -1,6 +1,7 @@
 // Loading placeholders shaped like the content they stand in for (rows, cards), not spinners.
 export function Skeleton({ className = '' }: { className?: string }) {
-  return <div aria-hidden="true" className={`animate-pulse rounded-btn bg-surface-2 ${className}`} />;
+  // A span (styled as a block) is valid inside paragraphs too.
+  return <span aria-hidden="true" className={`block animate-pulse rounded-btn bg-surface-2 ${className}`} />;
 }
 
 export function SkeletonRows({ rows = 6 }: { rows?: number }) {

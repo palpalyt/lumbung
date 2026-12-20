@@ -10,9 +10,13 @@ import { AppLayout } from './layouts/app-layout';
 import { AcceptInvitePage } from './pages/auth/accept-invite-page';
 import { LoginPage } from './pages/auth/login-page';
 import { RegisterPage } from './pages/auth/register-page';
+import { CategoriesPage } from './pages/categories-page';
 import { DashboardPage } from './pages/dashboard-page';
 import { NotFoundPage } from './pages/error-pages';
 import { LandingPage } from './pages/landing-page';
+import { ProductDetailPage } from './pages/products/product-detail-page';
+import { ProductFormPage } from './pages/products/product-form-page';
+import { ProductsPage } from './pages/products/products-page';
 import { SettingsPage } from './pages/settings-page';
 import { TeamPage } from './pages/team-page';
 
@@ -50,6 +54,11 @@ const router = createBrowserRouter([
             element: <AppLayout />,
             children: [
               { path: '/dashboard', element: <DashboardPage /> },
+              { path: '/products', element: <ProductsPage /> },
+              { path: '/products/new', element: <OwnerOnly><ProductFormPage /></OwnerOnly> },
+              { path: '/products/:id', element: <ProductDetailPage /> },
+              { path: '/products/:id/edit', element: <OwnerOnly><ProductFormPage /></OwnerOnly> },
+              { path: '/categories', element: <OwnerOnly><CategoriesPage /></OwnerOnly> },
               { path: '/team', element: <OwnerOnly><TeamPage /></OwnerOnly> },
               { path: '/settings', element: <SettingsPage /> },
               { path: '*', element: <NotFoundPage /> },

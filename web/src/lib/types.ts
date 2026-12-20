@@ -53,3 +53,38 @@ export interface Business {
   address: string | null;
   phone: string | null;
 }
+
+export interface Category {
+  id: string;
+  name: string;
+  productCount: number;
+}
+
+/** costPrice is missing for STAFF: the API never sends it to them. */
+export interface ProductListItem {
+  id: string;
+  name: string;
+  sku: string;
+  unit: Unit;
+  costPrice?: number;
+  sellPrice: number;
+  stock: number;
+  minStock: number;
+  archivedAt: string | null;
+  createdAt: string;
+  category: { id: string; name: string };
+  thumbnail: string | null;
+  stockStatus: StockStatus;
+}
+
+export interface ProductImage {
+  id: string;
+  filename: string;
+  position: number;
+}
+
+export interface ProductDetail extends Omit<ProductListItem, 'thumbnail'> {
+  description: string | null;
+  images: ProductImage[];
+  updatedAt: string;
+}

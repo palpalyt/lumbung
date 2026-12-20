@@ -51,6 +51,7 @@ export async function login(app: NestExpressApplication, email: string, password
 
 export async function seedFixture(ctx: TestContext) {
   await clearDatabase(ctx.prisma);
+  clearUploads();
   ctx.sendMail.mockClear();
 
   const shopA = await ctx.prisma.business.create({ data: { name: 'Toko A' } });
@@ -77,3 +78,40 @@ export async function seedFixture(ctx: TestContext) {
 export type Fixture = Awaited<ReturnType<typeof seedFixture>>;
 
 export const bearer = (token: string) => ({ Authorization: `Bearer ${token}` });
+
+// Tiny but real files for upload tests (a 1x1 pixel image in each format, and a one-line PDF).
+export const files = {
+  png: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64'),
+  jpeg: Buffer.from(
+    '/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=',
+    'base64',
+  ),
+  webp: Buffer.from('UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA==', 'base64'),
+  pdf: Buffer.from('%PDF-1.4\n1 0 obj << /Type /Catalog >> endobj\ntrailer << /Root 1 0 R >>\n%%EOF\n'),
+  text: Buffer.from('just some text'),
+};
+
+/** Creates a category (if needed) and a product straight in the database, for test setup. */
+export async function createProduct(
+  prisma: PrismaService,
+  businessId: string,
+  overrides: Partial<{ name: string; sku: string; stock: number; minStock: number; costPrice: number; sellPrice: number; categoryName: string }> = {},
+) {
+  const categoryName = overrides.categoryName ?? 'Sembako';
+  const category =
+    (await prisma.category.findFirst({ where: { businessId, name: categoryName } })) ??
+    (await prisma.category.create({ data: { businessId, name: categoryName } }));
+  return prisma.product.create({
+    data: {
+      businessId,
+      categoryId: category.id,
+      name: overrides.name ?? 'Beras Pandan Wangi 5kg',
+      sku: overrides.sku ?? `SKU-${Math.random().toString(36).slice(2, 8).toUpperCase()}`,
+      unit: 'pack',
+      costPrice: overrides.costPrice ?? 68000,
+      sellPrice: overrides.sellPrice ?? 75000,
+      stock: overrides.stock ?? 20,
+      minStock: overrides.minStock ?? 5,
+    },
+  });
+}

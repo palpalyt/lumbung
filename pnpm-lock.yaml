@@ -53,6 +53,9 @@ importers:
       helmet:
         specifier: ^9.0.0
         version: 9.0.0
+      multer:
+        specifier: 2.5.0
+        version: 2.5.0
       nodemailer:
         specifier: ^10.6.8
         version: 10.6.8
