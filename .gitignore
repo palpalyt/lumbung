@@ -14,8 +14,8 @@ coverage/
 !.env.example
 
 # uploaded files
-uploads/
-uploads-test/
+/api/uploads/
+/api/uploads-test/
 
 # OS and editor files
 .DS_Store
