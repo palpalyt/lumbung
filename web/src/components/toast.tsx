@@ -36,7 +36,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 24 }}
               transition={{ duration: 0.22, ease: 'easeOut' }}
-              className="pointer-events-auto flex max-w-sm items-center gap-3 rounded-card bg-dark px-5 py-4 text-on-dark"
+              className="pointer-events-auto flex max-w-sm items-center gap-3 rounded-card bg-dark px-4 py-3 text-on-dark"
             >
               <span className={`size-2 shrink-0 rounded-full ${toast.tone === 'success' ? 'bg-success-on-dark' : 'bg-danger-on-dark'}`} />
               {toast.message}

@@ -37,7 +37,7 @@ function AddButton({ disabled, onAdd, name }: { disabled: boolean; onAdd: () => 
         setJustAdded(true);
         setTimeout(() => setJustAdded(false), 700);
       }}
-      className="flex size-11 shrink-0 items-center justify-center rounded-btn bg-dark text-accent transition-transform duration-150 active:scale-[0.94] disabled:opacity-40"
+      className="flex size-9 shrink-0 items-center justify-center rounded-btn border border-line-soft bg-bg text-ink transition-[transform,background-color] duration-150 hover:border-ink-3 active:scale-[0.94] disabled:opacity-40"
     >
       {/* The plus crossfades (with a short blur) into a check for a moment after adding. */}
       <AnimatePresence mode="wait" initial={false}>
@@ -48,7 +48,7 @@ function AddButton({ disabled, onAdd, name }: { disabled: boolean; onAdd: () => 
           exit={{ opacity: 0, filter: 'blur(3px)', scale: 0.7 }}
           transition={{ duration: 0.14, ease: 'easeOut' }}
         >
-          {justAdded ? <CheckIcon /> : <PlusIcon />}
+          {justAdded ? <CheckIcon size={16} className="text-success" /> : <PlusIcon size={16} />}
         </motion.span>
       </AnimatePresence>
     </button>
@@ -130,7 +130,7 @@ export function NewSalePage() {
       <div className="grid grid-cols-1 gap-6 pb-24 lg:grid-cols-[1.5fr_1fr] lg:pb-0">
         <section aria-label="Products" className="flex min-w-0 flex-col gap-4">
           <div className="relative">
-            <SearchIcon className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-ink-3" />
+            <SearchIcon size={16} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-ink-3" />
             <Input
               type="search"
               autoFocus
@@ -138,14 +138,14 @@ export function NewSalePage() {
               placeholder="Search by name or SKU"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-11"
+              className="pl-9"
             />
           </div>
 
           {products.isPending ? (
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {Array.from({ length: 8 }, (_, i) => (
-                <Skeleton key={i} className="h-20 rounded-card" />
+                <Skeleton key={i} className="h-14 rounded-card" />
               ))}
             </div>
           ) : products.data && products.data.data.length > 0 ? (
@@ -153,11 +153,11 @@ export function NewSalePage() {
               {products.data.data.map((product) => {
                 const left = product.stock - quantityInCart(product.id);
                 return (
-                  <li key={product.id} className="flex items-center gap-3 rounded-card bg-surface p-3">
+                  <li key={product.id} className="flex items-center gap-3 rounded-card border border-line-soft bg-bg p-2.5 pr-3">
                     <ProductThumb name={product.name} filename={product.thumbnail} />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-ink">{product.name}</p>
-                      <p className="text-[14px]">
+                      <p className="text-[13px]">
                         <span className="text-ink">{formatRupiah(product.sellPrice)}</span>{' '}
                         <span className={left <= 0 ? 'text-danger' : 'text-ink-3'}>
                           · {left <= 0 ? 'none left' : `${formatNumber(left)} left`}
@@ -176,16 +176,16 @@ export function NewSalePage() {
           )}
         </section>
 
-        <aside id="cart" aria-label="Cart" className="h-fit min-w-0 lg:sticky lg:top-10">
-          <div ref={cartRef} className="flex flex-col gap-5 rounded-section bg-surface p-5 sm:p-6">
+        <aside id="cart" aria-label="Cart" className="h-fit min-w-0 lg:sticky lg:top-8">
+          <div ref={cartRef} className="flex flex-col gap-4 rounded-card border border-line-soft bg-bg p-5">
             <div className="flex items-baseline justify-between">
-              <h2 className="text-heading">Cart</h2>
-              <span className="text-ink-3">{itemCount} items</span>
+              <h2 className="text-heading font-medium">Cart</h2>
+              <span className="text-[13px] text-ink-3">{itemCount} items</span>
             </div>
 
             {cart.length === 0 ? (
               lastSale ? (
-                <div className="flex flex-col gap-2 rounded-card border border-line p-4">
+                <div className="flex flex-col gap-1.5 rounded-card border border-line-soft p-4">
                   <span className="tag-mono text-success">Saved</span>
                   <span className="font-mono text-ink">{lastSale.number}</span>
                   <Link to={`/sales/${lastSale.id}`} className="w-fit border-b border-ink-3 text-ink hover:border-ink">
@@ -196,7 +196,7 @@ export function NewSalePage() {
                 <p className="text-ink-3">The cart is empty. Add products from the list.</p>
               )
             ) : (
-              <ul className="flex flex-col divide-y divide-line">
+              <ul className="flex flex-col divide-y divide-line-soft">
                 {cart.map((line) => (
                   <li key={line.product.id} className="flex flex-col gap-2 py-3 first:pt-0">
                     <div className="flex items-start justify-between gap-2">
@@ -205,7 +205,7 @@ export function NewSalePage() {
                         type="button"
                         aria-label={`Remove ${line.product.name}`}
                         onClick={() => setQuantity(line.product.id, 0)}
-                        className="-mt-2 -mr-2 flex size-11 shrink-0 items-center justify-center rounded-btn text-ink-3 hover:text-danger"
+                        className="-mt-1.5 -mr-1.5 flex size-8 shrink-0 items-center justify-center rounded-btn text-ink-3 hover:text-danger"
                       >
                         <CloseIcon size={16} />
                       </button>
@@ -216,7 +216,7 @@ export function NewSalePage() {
                           type="button"
                           aria-label="One less"
                           onClick={() => setQuantity(line.product.id, line.quantity - 1)}
-                          className="flex size-11 items-center justify-center rounded-btn border border-line text-ink"
+                          className="flex size-8 items-center justify-center rounded-btn border border-line-soft text-ink hover:border-ink-3"
                         >
                           <MinusIcon size={16} />
                         </button>
@@ -228,14 +228,14 @@ export function NewSalePage() {
                           min={1}
                           max={line.product.stock}
                           onChange={(e) => setQuantity(line.product.id, Number(e.target.value))}
-                          className="h-11 w-16 rounded-btn border border-line bg-bg text-center text-ink"
+                          className="h-8 w-14 rounded-btn border border-line-soft bg-bg text-center text-ink"
                         />
                         <button
                           type="button"
                           aria-label="One more"
                           disabled={line.quantity >= line.product.stock}
                           onClick={() => setQuantity(line.product.id, line.quantity + 1)}
-                          className="flex size-11 items-center justify-center rounded-btn border border-line text-ink disabled:opacity-40"
+                          className="flex size-8 items-center justify-center rounded-btn border border-line-soft text-ink hover:border-ink-3 disabled:opacity-40"
                         >
                           <PlusIcon size={16} />
                         </button>
@@ -247,8 +247,8 @@ export function NewSalePage() {
               </ul>
             )}
 
-            <div className="flex flex-col gap-3 border-t border-line pt-5">
-              <span className="tag-mono text-[13px] text-ink-2">Payment</span>
+            <div className="flex flex-col gap-2 border-t border-line-soft pt-4">
+              <span className="text-[13px] font-medium text-ink">Payment</span>
               <PillTabs
                 label="Payment method"
                 options={PAYMENT_METHODS.map((m) => ({ value: m, label: m }))}
@@ -262,7 +262,7 @@ export function NewSalePage() {
 
             <FormError message={saveSale.error?.message} />
 
-            <div className="flex flex-col gap-4 rounded-card bg-dark p-5">
+            <div className="flex flex-col gap-3 rounded-card bg-dark p-4">
               <div className="flex items-baseline justify-between text-on-dark">
                 <span className="tag-mono text-on-dark-3">Total</span>
                 <span className="text-title font-medium">{formatRupiah(previewTotal)}</span>

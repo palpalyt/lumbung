@@ -6,8 +6,9 @@ import { productImageUrl } from '../../lib/api';
 import type { StockStatus } from '../../lib/types';
 
 export function ProductThumb({ name, filename, size = 'md' }: { name: string; filename: string | null; size?: 'md' | 'lg' }) {
-  if (!filename) return <IconTile>{name.charAt(0)}</IconTile>;
-  const box = size === 'lg' ? 'size-16' : 'size-11';
+  const box = size === 'lg' ? 'size-16' : 'size-9';
+  // Without a photo, a quiet letter tile keeps the column aligned without shouting.
+  if (!filename) return <IconTile tone="soft" className={box}>{name.charAt(0)}</IconTile>;
   return <img src={productImageUrl(filename)} alt="" loading="lazy" className={`${box} shrink-0 rounded-tile bg-surface-2 object-cover`} />;
 }
 

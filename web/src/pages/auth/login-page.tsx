@@ -64,7 +64,7 @@ export function LoginPage() {
           Register your shop
         </Link>
       </p>
-      <div className="mt-10 rounded-card bg-surface p-4 text-[14px]">
+      <div className="mt-10 rounded-card bg-surface p-4 text-[13px]">
         <p className="tag-mono text-ink-3">Demo accounts · password Lumbung123</p>
         <p className="mt-2">Owner: owner@sumberrejeki.id</p>
         <p>Staff: rina@sumberrejeki.id</p>

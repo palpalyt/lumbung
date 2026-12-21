@@ -45,13 +45,13 @@ function CategoryRow({ category }: { category: Category }) {
 
   return (
     <li className="flex flex-wrap items-center gap-4 rounded-card bg-surface p-4">
-      <IconTile>{category.name.charAt(0)}</IconTile>
+      <IconTile tone="soft">{category.name.charAt(0)}</IconTile>
       {editing ? (
         <Input aria-label="Category name" value={name} onChange={(e) => setName(e.target.value)} className="min-w-0 flex-1" autoFocus />
       ) : (
         <div className="min-w-0 flex-1">
           <p className="text-ink">{category.name}</p>
-          <p className="text-[14px] text-ink-3">
+          <p className="text-[13px] text-ink-3">
             {category.productCount} {category.productCount === 1 ? 'product' : 'products'}
           </p>
         </div>
@@ -104,7 +104,7 @@ export function CategoriesPage() {
   return (
     <>
       <PageHeader title="Categories" description="Group products the way your shelves are arranged. The first 3 letters start each new SKU." />
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.6fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.6fr_1fr]">
         <div>
           {categories.isPending ? (
             <SkeletonRows rows={4} />
@@ -122,7 +122,7 @@ export function CategoriesPage() {
           ref={formRef}
           noValidate
           onSubmit={handleSubmit((v) => create.mutate(v), shake)}
-          className="flex h-fit flex-col gap-4 rounded-section bg-surface p-6"
+          className="flex h-fit flex-col gap-4 rounded-card border border-line-soft bg-bg p-5"
         >
           <h2 className="text-heading">New category</h2>
           <Field label="Name" htmlFor="category-name" error={formState.errors.name?.message}>

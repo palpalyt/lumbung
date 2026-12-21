@@ -8,13 +8,13 @@ export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'dark';
 
 const variants: Record<ButtonVariant, string> = {
   primary: 'bg-accent text-ink hover:bg-accent-hover',
-  secondary: 'border border-line text-ink hover:bg-surface-2',
-  danger: 'border border-danger text-danger hover:bg-surface-2',
+  secondary: 'border border-line bg-bg text-ink hover:bg-surface-2',
+  danger: 'border border-line-soft bg-bg text-danger hover:border-danger',
   dark: 'bg-dark-3 text-pill-on-dark hover:bg-dark-2',
 };
 
 export function buttonClass(variant: ButtonVariant = 'primary', size: 'md' | 'sm' = 'md') {
-  const height = size === 'md' ? 'h-12 px-6' : 'h-11 px-4';
+  const height = size === 'md' ? 'h-10 px-4' : 'h-8 px-3';
   return `inline-flex shrink-0 items-center justify-center gap-2 rounded-btn ${height} label-mono select-none whitespace-nowrap transition-[background-color,border-color,transform] duration-150 ease-out active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 ${variants[variant]}`;
 }
 

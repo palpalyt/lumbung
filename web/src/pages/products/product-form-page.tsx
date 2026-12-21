@@ -50,7 +50,7 @@ function Section({ title, hint, children }: { title: string; hint: string; child
     <section className="grid gap-6 border-t border-line py-8 first:border-t-0 first:pt-0 lg:grid-cols-[220px_1fr]">
       <div>
         <h2 className="text-heading">{title}</h2>
-        <p className="mt-1 text-[14px] text-ink-3">{hint}</p>
+        <p className="mt-1 text-[13px] text-ink-3">{hint}</p>
       </div>
       <div className="flex flex-col gap-5">{children}</div>
     </section>
@@ -179,7 +179,7 @@ function ProductForm({ product }: { product?: ProductDetail }) {
               <span className="flex h-12 items-center text-body-lg text-ink">
                 {product.stock} {product.unit}
               </span>
-              <span className="text-[14px] text-ink-3">Use “Adjust stock” on the product page to correct it.</span>
+              <span className="text-[13px] text-ink-3">Use “Adjust stock” on the product page to correct it.</span>
             </div>
           ) : (
             <Field label="Opening stock" htmlFor="stock" error={errors.stock?.message}>

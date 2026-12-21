@@ -79,7 +79,7 @@ export function ProductsPage() {
       <div className="mb-6 flex flex-col gap-4">
         <div className="flex gap-2">
           <div className="relative flex-1">
-            <SearchIcon className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-ink-3" />
+            <SearchIcon size={16} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-ink-3" />
             <Input
               type="search"
               aria-label="Search products"
@@ -89,7 +89,7 @@ export function ProductsPage() {
                 setSearch(e.target.value);
                 setFilter('page', '');
               }}
-              className="pl-11"
+              className="pl-9"
             />
           </div>
           <button

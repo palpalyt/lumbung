@@ -123,7 +123,7 @@ export function PurchaseOrdersPage() {
                 cell: (o) => (
                   <div>
                     <p className="font-mono text-ink">{o.number}</p>
-                    <p className="text-[14px] text-ink-3">{formatDate(o.createdAt)}</p>
+                    <p className="text-[13px] text-ink-3">{formatDate(o.createdAt)}</p>
                   </div>
                 ),
               },

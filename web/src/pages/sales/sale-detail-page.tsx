@@ -42,7 +42,7 @@ export function SaleDetailPage() {
     return (
       <div className="flex max-w-2xl flex-col gap-6">
         <Skeleton className="h-14 w-2/3" />
-        <Skeleton className="h-80 rounded-section" />
+        <Skeleton className="h-80 rounded-card" />
       </div>
     );
   }
@@ -79,13 +79,13 @@ export function SaleDetailPage() {
       </Dialog>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.6fr_1fr]">
-        <section className="rounded-section bg-surface p-5 sm:p-8">
+        <section className="rounded-card border border-line-soft bg-bg p-5">
           <ul className="flex flex-col divide-y divide-line">
             {sale.items.map((item) => (
               <li key={item.id} className="flex items-start justify-between gap-4 py-4 first:pt-0">
                 <div>
                   <p className="text-ink">{item.productName}</p>
-                  <p className="text-[14px] text-ink-3">
+                  <p className="text-[13px] text-ink-3">
                     {item.quantity} × {formatRupiah(item.unitPrice)}
                     {item.unitCost !== undefined && ` · cost ${formatRupiah(item.unitCost)}`}
                   </p>
@@ -102,7 +102,7 @@ export function SaleDetailPage() {
           </div>
         </section>
 
-        <aside className="flex h-fit flex-col gap-5 rounded-section bg-dark p-6 text-on-dark-2 sm:p-8">
+        <aside className="flex h-fit flex-col gap-5 rounded-card bg-dark p-5 text-on-dark-2">
           <div>
             <p className="tag-mono text-on-dark-3">Payment</p>
             <Tag className="mt-2 bg-dark-2">{sale.paymentMethod}</Tag>

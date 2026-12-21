@@ -141,7 +141,7 @@ export function SuppliersPage() {
 
       <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center">
         <div className="relative flex-1">
-          <SearchIcon className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-ink-3" />
+          <SearchIcon size={16} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-ink-3" />
           <Input
             type="search"
             aria-label="Search suppliers"
@@ -151,7 +151,7 @@ export function SuppliersPage() {
               setSearch(e.target.value);
               setPage(1);
             }}
-            className="pl-11"
+            className="pl-9"
           />
         </div>
         <PillTabs
@@ -196,7 +196,7 @@ export function SuppliersPage() {
                 cell: (s) => (
                   <button type="button" onClick={() => setEditing(s)} className="min-h-11 text-left text-ink hover:underline">
                     {s.name}
-                    {s.contactName && <span className="block text-[14px] text-ink-3">{s.contactName}</span>}
+                    {s.contactName && <span className="block text-[13px] text-ink-3">{s.contactName}</span>}
                   </button>
                 ),
               },

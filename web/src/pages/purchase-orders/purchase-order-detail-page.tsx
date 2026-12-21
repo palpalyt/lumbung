@@ -80,7 +80,7 @@ function AttachmentRow({ orderId, attachment, canDelete }: { orderId: string; at
         <button type="button" onClick={open} className="max-w-full truncate border-b border-ink-3 text-left text-ink hover:border-ink">
           {attachment.originalName}
         </button>
-        <p className="text-[14px] text-ink-3">
+        <p className="text-[13px] text-ink-3">
           {Math.max(1, Math.round(attachment.size / 1024))} KB · {attachment.uploadedBy.name} · {formatDateTime(attachment.createdAt)}
         </p>
       </div>
@@ -181,7 +181,7 @@ export function PurchaseOrderDetailPage() {
     return (
       <div className="flex flex-col gap-6">
         <Skeleton className="h-14 w-2/3" />
-        <Skeleton className="h-72 rounded-section" />
+        <Skeleton className="h-72 rounded-card" />
       </div>
     );
   }
@@ -252,7 +252,7 @@ export function PurchaseOrderDetailPage() {
       </Dialog>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.6fr_1fr]">
-        <section className="rounded-section bg-surface p-5 sm:p-8">
+        <section className="rounded-card border border-line-soft bg-bg p-5">
           <ul className="flex flex-col divide-y divide-line">
             {order.items.map((item) => (
               <li key={item.id} className="flex items-start justify-between gap-4 py-4 first:pt-0">
@@ -260,7 +260,7 @@ export function PurchaseOrderDetailPage() {
                   <Link to={`/products/${item.product.id}`} className="text-ink hover:underline">
                     {item.product.name}
                   </Link>
-                  <p className="text-[14px] text-ink-3">
+                  <p className="text-[13px] text-ink-3">
                     <span className="font-mono">{item.product.sku}</span> · {item.quantity} {item.product.unit}
                     {item.unitCost !== undefined && ` × ${formatRupiah(item.unitCost)}`}
                   </p>
@@ -284,7 +284,7 @@ export function PurchaseOrderDetailPage() {
           {order.note && <p className="mt-6 rounded-card border border-line p-4">“{order.note}”</p>}
         </section>
 
-        <aside className="flex h-fit flex-col gap-5 rounded-section bg-dark p-6 text-on-dark-2 sm:p-8">
+        <aside className="flex h-fit flex-col gap-5 rounded-card bg-dark p-5 text-on-dark-2">
           <div>
             <p className="tag-mono text-on-dark-3">Supplier</p>
             <p className="mt-1 text-heading text-on-dark">{order.supplier.name}</p>

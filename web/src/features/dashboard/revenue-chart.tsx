@@ -36,7 +36,7 @@ function ChartTooltip({ active, payload, label }: TooltipContentProps<ValueType,
           <p key={series.key} className="flex items-center gap-2">
             <LineKey color={series.color} />
             <span className="font-medium text-on-dark">{formatRupiah(Number(entry?.value ?? 0))}</span>
-            <span className="text-[14px]">{series.label}</span>
+            <span className="text-[13px]">{series.label}</span>
           </p>
         );
       })}
@@ -49,7 +49,7 @@ export function RevenueChart({ data }: { data: Point[] }) {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap gap-5" aria-hidden="true">
         {SERIES.map((series) => (
-          <span key={series.key} className="flex items-center gap-2 text-[14px] text-ink-2">
+          <span key={series.key} className="flex items-center gap-2 text-[13px] text-ink-2">
             <LineKey color={series.color} />
             {series.label}
           </span>
@@ -92,7 +92,7 @@ export function RevenueChart({ data }: { data: Point[] }) {
           </LineChart>
         </ResponsiveContainer>
       </div>
-      <details className="text-[14px]">
+      <details className="text-[13px]">
         <summary className="min-h-11 cursor-pointer content-center text-ink-2">View as a table</summary>
         <div className="max-h-64 overflow-y-auto">
           <table className="w-full">

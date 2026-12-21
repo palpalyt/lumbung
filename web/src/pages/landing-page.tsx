@@ -57,7 +57,7 @@ export function LandingPage() {
           </div>
         </section>
 
-        <section className="grid gap-10 rounded-section bg-dark px-6 py-10 sm:px-10 lg:grid-cols-[1fr_1.6fr]">
+        <section className="grid gap-10 rounded-card bg-dark px-6 py-10 sm:px-10 lg:grid-cols-[1fr_1.6fr]">
           <div>
             <p className="tag-mono text-on-dark-3">How it works</p>
             <h2 className="mt-3 text-title text-on-dark">One loop: stock, sell, restock.</h2>
@@ -88,7 +88,7 @@ export function LandingPage() {
           <img
             src="/dashboard-preview.png"
             alt="Lumbung dashboard showing revenue, profit, a 30-day chart and low-stock products"
-            className="w-full rounded-section border border-line bg-surface"
+            className="w-full rounded-card border border-line bg-surface"
           />
         </section>
       </main>

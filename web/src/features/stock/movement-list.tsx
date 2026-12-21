@@ -45,9 +45,9 @@ export function MovementList({ movements, showProduct }: { movements: StockMovem
         {
           header: 'When',
           cell: (m) => (
-            <div>
+            <div className="whitespace-nowrap">
               <p className="text-ink">{typeLabel[m.type]}</p>
-              <p className="text-[14px] text-ink-3">{formatDateTime(m.createdAt)}</p>
+              <p className="text-[13px] text-ink-3">{formatDateTime(m.createdAt)}</p>
             </div>
           ),
         },
@@ -64,7 +64,7 @@ export function MovementList({ movements, showProduct }: { movements: StockMovem
             ]
           : []),
         { header: 'Source', cell: (m) => <Source movement={m} /> },
-        { header: 'By', cell: (m) => m.createdBy.name, hideOnMobile: true },
+        { header: 'By', cell: (m) => <span className="whitespace-nowrap">{m.createdBy.name}</span>, hideOnMobile: true },
         {
           header: 'Change',
           align: 'right',

@@ -29,8 +29,8 @@ export function Dialog({
       className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-section bg-bg p-0 text-ink-2 backdrop:bg-dark/60"
     >
       {open && (
-        <div className="flex flex-col gap-5 p-6 sm:p-8">
-          <h2 className="text-title">{title}</h2>
+        <div className="flex flex-col gap-4 p-6">
+          <h2 className="text-heading font-medium">{title}</h2>
           {children}
         </div>
       )}

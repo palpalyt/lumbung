@@ -75,7 +75,7 @@ function OrderFormBody({ order, suppliers, products }: { order?: PurchaseOrderDe
 
   const errors = formState.errors;
   return (
-    <form ref={formRef} noValidate onSubmit={handleSubmit((v) => save.mutate(v), shake)} className="flex flex-col gap-8">
+    <form ref={formRef} noValidate onSubmit={handleSubmit((v) => save.mutate(v), shake)} className="flex flex-col gap-6">
       <section className="grid gap-5 sm:grid-cols-2">
         <Field label="Supplier" htmlFor="supplierId" error={errors.supplierId?.message}>
           <Select id="supplierId" invalid={!!errors.supplierId} {...register('supplierId')}>
@@ -104,7 +104,7 @@ function OrderFormBody({ order, suppliers, products }: { order?: PurchaseOrderDe
                 <li key={field.id} className="grid grid-cols-[1fr_auto] items-start gap-3 rounded-card bg-surface p-4 sm:grid-cols-[1fr_7rem_10rem_auto]">
                   <div className="min-w-0 self-center">
                     <p className="truncate text-ink">{product?.name ?? 'Product'}</p>
-                    <p className="text-[14px] text-ink-3">
+                    <p className="text-[13px] text-ink-3">
                       {product ? `${product.stock} ${product.unit} in stock` : ''}
                     </p>
                   </div>

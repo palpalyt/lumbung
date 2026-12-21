@@ -78,7 +78,7 @@ export function SettingsPage() {
     <>
       <PageHeader title="Settings" description={isOwner ? 'Your shop’s details and your account.' : 'Only the owner can change shop details.'} />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.6fr_1fr]">
-        <section className="rounded-section bg-surface p-6 sm:p-8">
+        <section className="rounded-card border border-line-soft bg-bg p-5">
           <h2 className="mb-6 text-heading">Shop</h2>
           {business.data ? (
             <BusinessForm business={business.data} readOnly={!isOwner} />
@@ -90,7 +90,7 @@ export function SettingsPage() {
             </div>
           )}
         </section>
-        <section className="h-fit rounded-section bg-dark p-6 text-on-dark-2 sm:p-8">
+        <section className="h-fit rounded-card bg-dark p-5 text-on-dark-2">
           <h2 className="mb-6 text-heading text-on-dark">Your account</h2>
           <dl className="flex flex-col gap-4">
             <div>

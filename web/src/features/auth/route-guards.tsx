@@ -8,12 +8,12 @@ import { useAuth } from './auth-context';
 
 function FullPageSkeleton() {
   return (
-    <div role="status" aria-label="Loading" className="grid min-h-dvh lg:grid-cols-[264px_1fr]">
-      <div className="hidden bg-dark lg:block" />
-      <div className="flex flex-col gap-6 p-12">
-        <Skeleton className="h-14 w-1/3" />
-        <Skeleton className="h-40 w-full rounded-section" />
-        <Skeleton className="h-64 w-full rounded-section" />
+    <div role="status" aria-label="Loading" className="grid min-h-dvh bg-bg lg:grid-cols-[240px_1fr]">
+      <div className="hidden border-r border-line-soft bg-surface-2 lg:block" />
+      <div className="flex flex-col gap-5 px-10 py-8">
+        <Skeleton className="h-8 w-1/4" />
+        <Skeleton className="h-24 w-full rounded-card" />
+        <Skeleton className="h-64 w-full rounded-card" />
       </div>
     </div>
   );

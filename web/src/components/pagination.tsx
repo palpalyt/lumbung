@@ -5,8 +5,8 @@ import { buttonClass } from './button';
 export function Pagination({ meta, onPage }: { meta: Paginated<unknown>['meta']; onPage: (page: number) => void }) {
   if (meta.totalPages <= 1) return null;
   return (
-    <nav aria-label="Pagination" className="mt-6 flex items-center justify-between gap-4">
-      <span className="text-ink-3">
+    <nav aria-label="Pagination" className="mt-4 flex items-center justify-between gap-4">
+      <span className="text-[13px] text-ink-3">
         Page {meta.page} of {meta.totalPages} · {meta.total} total
       </span>
       <div className="flex gap-2">

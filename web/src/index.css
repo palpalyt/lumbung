@@ -10,6 +10,8 @@
   --color-surface: #ebebe9;
   --color-surface-2: #e8e8e6;
   --color-line: #c9c9c6;
+  /* A quieter divider for table rows and card edges, between surface and line. */
+  --color-line-soft: #dcdcd8;
   --color-ink: #1a1a1a;
   --color-ink-2: #4a4a4a;
   --color-ink-3: #9a9a9a;
@@ -37,37 +39,38 @@
   --radius-card: 14px;
   --radius-section: 18px;
 
-  /* Heading sizes with their tight tracking (Geist Medium). */
-  --text-hero: 80px;
-  --text-hero--letter-spacing: -2.8px;
-  --text-hero--line-height: 1;
-  --text-display: 56px;
-  --text-display--letter-spacing: -1.7px;
+  /* Type scale. App screens are read up close all day, so they use the smaller steps;
+     only the landing page uses hero. Headings keep the tight Geist tracking from the design. */
+  --text-hero: 64px;
+  --text-hero--letter-spacing: -2.2px;
+  --text-hero--line-height: 1.02;
+  --text-display: 40px;
+  --text-display--letter-spacing: -1.2px;
   --text-display--line-height: 1.05;
-  --text-title: 26px;
+  --text-title: 24px;
   --text-title--letter-spacing: -0.5px;
   --text-title--line-height: 1.2;
-  --text-heading: 22px;
+  --text-heading: 17px;
   --text-heading--letter-spacing: -0.2px;
-  --text-heading--line-height: 1.25;
-  --text-body: 15px;
+  --text-heading--line-height: 1.3;
+  --text-body: 14px;
   --text-body--line-height: 1.5;
-  --text-body-lg: 16px;
+  --text-body-lg: 15px;
   --text-body-lg--line-height: 1.5;
 }
 
 /* Geist Mono uppercase labels: buttons, nav, table headers and tags. */
 @utility label-mono {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 12px;
   letter-spacing: 0.6px;
   text-transform: uppercase;
 }
 
 @utility tag-mono {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.8px;
+  font-size: 11px;
+  letter-spacing: 0.7px;
   text-transform: uppercase;
 }
 
@@ -80,7 +83,7 @@
   body {
     margin: 0;
     font-family: var(--font-sans);
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.5;
     color: var(--color-ink-2);
     /* Every number lines up in columns (prices, stock, totals). */

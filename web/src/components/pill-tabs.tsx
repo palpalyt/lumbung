@@ -1,4 +1,5 @@
-// Pill-shaped filter chips. The pink highlight slides between options (shared layoutId).
+// A segmented control for filters (All / In stock / Low ...). The pink highlight slides between
+// options (shared layoutId), so it's clear which one is active without reading every label.
 import { motion } from 'motion/react';
 import { useId } from 'react';
 
@@ -17,10 +18,15 @@ export function PillTabs<T extends string>({
 }) {
   const layoutId = useId();
   return (
-    <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2">
+    <div
+      role="radiogroup"
+      aria-label={label}
+      // Never wraps: on narrow screens the row scrolls sideways instead of breaking into two lines.
+      className={`inline-flex max-w-full shrink-0 gap-0.5 overflow-x-auto rounded-full p-1 [scrollbar-width:none] ${onDark ? 'bg-dark-2' : 'bg-surface-2'}`}
+    >
       {options.map((option) => {
         const active = option.value === value;
-        const idle = onDark ? 'bg-dark-3 text-pill-on-dark' : 'bg-surface-2 text-ink-2 hover:text-ink';
+        const idle = onDark ? 'text-on-dark-2 hover:text-on-dark' : 'text-ink-2 hover:text-ink';
         return (
           <button
             key={option.value}
@@ -28,7 +34,7 @@ export function PillTabs<T extends string>({
             role="radio"
             aria-checked={active}
             onClick={() => onChange(option.value)}
-            className={`relative h-11 rounded-full px-5 font-mono text-[15px] uppercase tracking-[0.6px] transition-colors duration-150 ${active ? 'text-ink' : idle}`}
+            className={`relative h-8 shrink-0 whitespace-nowrap rounded-full px-3.5 label-mono transition-colors duration-150 ${active ? 'text-ink' : idle}`}
           >
             {active && (
               <motion.span

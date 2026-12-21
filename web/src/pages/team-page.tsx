@@ -107,7 +107,7 @@ export function TeamPage() {
               cell: (m) => (
                 <div>
                   <p className="text-ink">{m.name}</p>
-                  <p className="text-[14px] text-ink-3">{m.email}</p>
+                  <p className="text-[13px] text-ink-3">{m.email}</p>
                 </div>
               ),
             },
@@ -161,7 +161,7 @@ export function TeamPage() {
             {invites.data.data.map((invite) => (
               <li key={invite.id} className="flex flex-wrap items-center justify-between gap-2 rounded-card bg-surface px-4 py-3">
                 <span className="text-ink">{invite.email}</span>
-                <span className="text-[14px] text-ink-3">Expires {formatDateTime(invite.expiresAt)}</span>
+                <span className="text-[13px] text-ink-3">Expires {formatDateTime(invite.expiresAt)}</span>
               </li>
             ))}
           </ul>

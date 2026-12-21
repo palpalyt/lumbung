@@ -23,7 +23,7 @@ function Gallery({ product }: { product: ProductDetail }) {
   const [active, setActive] = useState(0);
   if (product.images.length === 0) {
     return (
-      <div className="flex aspect-[4/3] items-center justify-center rounded-section bg-surface">
+      <div className="flex aspect-[4/3] max-h-80 items-center justify-center rounded-card border border-line-soft bg-bg">
         <ProductThumb name={product.name} filename={null} />
       </div>
     );
@@ -31,7 +31,7 @@ function Gallery({ product }: { product: ProductDetail }) {
   const current = product.images[Math.min(active, product.images.length - 1)];
   return (
     <div className="flex flex-col gap-3">
-      <img src={productImageUrl(current.filename)} alt={product.name} className="aspect-[4/3] w-full rounded-section bg-surface object-contain" />
+      <img src={productImageUrl(current.filename)} alt={product.name} className="aspect-[4/3] max-h-80 w-full rounded-card border border-line-soft bg-bg object-contain" />
       {product.images.length > 1 && (
         <div className="flex gap-2">
           {product.images.map((image, index) => (
@@ -92,8 +92,8 @@ export function ProductDetailPage() {
       <div className="flex flex-col gap-6">
         <Skeleton className="h-14 w-1/2" />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.6fr_1fr]">
-          <Skeleton className="aspect-[4/3] rounded-section" />
-          <Skeleton className="h-64 rounded-section" />
+          <Skeleton className="aspect-[4/3] rounded-card" />
+          <Skeleton className="h-64 rounded-card" />
         </div>
       </div>
     );
@@ -159,7 +159,7 @@ export function ProductDetailPage() {
           {product.description && <p className="max-w-2xl">{product.description}</p>}
         </div>
 
-        <aside className="flex h-fit flex-col gap-6 rounded-section bg-dark p-6 text-on-dark-2 sm:p-8">
+        <aside className="flex h-fit flex-col gap-6 rounded-card bg-dark p-5 text-on-dark-2">
           <div>
             <p className="tag-mono text-on-dark-3">In stock</p>
             <p className="mt-1 text-display font-medium text-on-dark">

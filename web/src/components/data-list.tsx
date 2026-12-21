@@ -27,15 +27,15 @@ export function DataList<T>({
 
   return (
     <>
-      <div className="hidden overflow-hidden rounded-card border border-line md:block">
+      <div className="hidden overflow-x-auto rounded-card border border-line-soft bg-bg md:block">
         <table className="w-full border-collapse text-left">
-          <thead className="bg-surface-2">
+          <thead className="border-b border-line-soft">
             <tr>
               {columns.map((column) => (
                 <th
                   key={column.header}
                   scope="col"
-                  className={`px-4 py-3 label-mono font-normal text-ink-2 ${column.align === 'right' ? 'text-right' : ''}`}
+                  className={`px-4 py-2.5 tag-mono font-normal whitespace-nowrap text-ink-3 ${column.align === 'right' ? 'text-right' : ''}`}
                 >
                   {column.header}
                 </th>
@@ -47,10 +47,10 @@ export function DataList<T>({
               <tr
                 key={rowKey(row)}
                 onClick={rowHref ? () => navigate(rowHref(row)) : undefined}
-                className={`border-t border-line bg-bg transition-colors duration-150 ${rowHref ? 'cursor-pointer hover:bg-surface' : ''}`}
+                className={`border-t border-line-soft first:border-t-0 transition-colors duration-150 ${rowHref ? 'cursor-pointer hover:bg-surface' : ''}`}
               >
                 {columns.map((column) => (
-                  <td key={column.header} className={`px-4 py-3 align-middle ${column.align === 'right' ? 'text-right' : ''}`}>
+                  <td key={column.header} className={`px-4 py-2.5 align-middle ${column.align === 'right' ? 'text-right whitespace-nowrap' : ''}`}>
                     {column.cell(row)}
                   </td>
                 ))}
@@ -65,7 +65,7 @@ export function DataList<T>({
           <li
             key={rowKey(row)}
             onClick={rowHref ? () => navigate(rowHref(row)) : undefined}
-            className={`rounded-card bg-surface p-4 ${rowHref ? 'cursor-pointer' : ''}`}
+            className={`rounded-card border border-line-soft bg-bg p-4 ${rowHref ? 'cursor-pointer' : ''}`}
           >
             <div className="mb-2">{titleColumn.cell(row)}</div>
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
